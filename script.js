@@ -37,3 +37,17 @@ cpf.addEventListener('input', function() {
         errocpf.textContent = '';
     }
 });
+
+const datadenascimento = document.getElementById('datadenascimento');
+const errodatadenascimento = document.getElementById('erro-datadenascimento');
+
+datadenascimento.addEventListener('input', function() {
+   const hoje = new Date();
+    const nascimento = new Date(datadenascimento.value);
+
+    if (!datadenascimento.validity.valid || nascimento > hoje) {
+        errodatadenascimento.textContent = 'Data de nascimento inválida!'; }
+    else {
+        errodatadenascimento.textContent = '';
+    }
+    });
